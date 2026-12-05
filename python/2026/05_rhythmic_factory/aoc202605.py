@@ -48,10 +48,9 @@ def part1(commands):
 def part2(commands):
     """Solve part 2."""
     numbers: set[int] = {0}
-    number_len = 0
-    while len(numbers) != number_len:
+    current_nums = frozenset()
+    while len(numbers) != len(current_nums):
         current_nums = frozenset(numbers)
-        number_len = len(numbers)
         for command in commands:
             for num in current_nums:
                 new_num = interpret(str(num), command)
