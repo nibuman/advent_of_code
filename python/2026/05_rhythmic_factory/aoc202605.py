@@ -42,7 +42,6 @@ def part1(commands):
             for num in current_nums:
                 new_num = interpret(str(num), command)
                 numbers.add(int(new_num))
-                # breakpoint()
     return sum(numbers)
 
 
