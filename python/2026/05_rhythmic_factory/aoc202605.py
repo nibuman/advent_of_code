@@ -4,7 +4,6 @@
 import pathlib
 import sys
 from datetime import datetime
-from itertools import product
 
 
 def parse(puzzle_input: str) -> list[str]:
@@ -36,14 +35,14 @@ def interpret(display: str, command: str) -> str:
 
 def part1(commands):
     """Solve part 1."""
-    numbers = set()
-    for r in [1, 2, 3]:
-        presses = product(commands, repeat=r)
-        for press in presses:
-            display = "0"
-            for command in press:
-                display = interpret(display, command)
-            numbers.add(int(display))
+    numbers: set[int] = {0}
+    for _ in range(3):
+        current_nums = frozenset(numbers)
+        for command in commands:
+            for num in current_nums:
+                new_num = interpret(str(num), command)
+                numbers.add(int(new_num))
+                # breakpoint()
     return sum(numbers)
 
 
@@ -52,9 +51,10 @@ def part2(commands):
     numbers: set[int] = {0}
     number_len = 0
     while len(numbers) != number_len:
+        current_nums = frozenset(numbers)
         number_len = len(numbers)
         for command in commands:
-            for num in numbers.copy():
+            for num in current_nums:
                 new_num = interpret(str(num), command)
                 if len(new_num) > 4:
                     continue
